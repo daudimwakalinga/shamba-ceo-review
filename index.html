@@ -19,8 +19,10 @@
     --mono: 'JetBrains Mono', Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html, body { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
   body { margin: 0; font-family: var(--sans); background: var(--ivory); color: var(--ink); line-height: 1.55; }
+  .lp-feature > *, .d-card, .v-card, .wrap { min-width: 0; max-width: 100%; }
+  .eyebrow, .d-tag, .v-tag, .btn { max-width: 100%; white-space: normal; text-align: center; }
 
   .hero {
     background: radial-gradient(circle at 85% 15%, rgba(212,164,66,0.22), transparent 45%),
