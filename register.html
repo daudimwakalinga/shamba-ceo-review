@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shamba CEO Masterclass — Kilimo Biashara Africa × Jenga Wealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest-950: #051410;
+    --forest-900: #0A241D;
+    --forest-800: #133B30;
+    --forest-700: #1D5544;
+    --gold: #D4A442;
+    --gold-lt: #F2D388;
+    --gold-bg: #FCF6E6;
+    --ivory: #FAF8F2;
+    --cream: #F2EDE1;
+    --white: #FFFFFF;
+    --ink: #121E1A;
+    --muted: #52645D;
+    --line: #E0D9CA;
+    --green: #16794B;
+    --green-bg: #E7F7EE;
+    --red: #B22E24;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Glass Navigation */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5, 20, 16, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 164, 66, 0.32);
+    padding: 13px 24px;
+  }
+  .nav-in {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand-lock { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), #A87A24);
+    color: var(--forest-950); font-family: var(--font-serif); font-weight: 700; font-size: 20px;
+    display: grid; place-items: center; box-shadow: 0 4px 12px rgba(212,164,66,0.35);
+  }
+  .brand-txt strong { display: block; color: #fff; font-size: 14.5px; letter-spacing: 0.04em; line-height: 1.15; }
+  .brand-txt span { display: block; color: var(--gold-lt); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .seat-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(212, 164, 66, 0.14); border: 1px solid rgba(242, 211, 136, 0.4);
+    color: var(--gold-lt); padding: 6px 13px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #36D38A; box-shadow: 0 0 0 4px rgba(54,211,138,0.22); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
+    text-decoration: none; cursor: pointer; border: none; transition: all 0.2s ease;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+    color: var(--forest-950); box-shadow: 0 8px 22px rgba(212,164,66,0.34);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(212,164,66,0.46); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.1); color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.34); backdrop-filter: blur(6px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+  .btn-forest { background: var(--forest-900); color: #fff; }
+  .btn-forest:hover { background: var(--forest-800); transform: translateY(-1px); }
+
+  /* Full-Bleed Magazine Editorial Hero */
+  .hero {
+    position: relative; min-height: 670px; display: flex; align-items: center;
+    background: var(--forest-950); overflow: hidden;
+    border-bottom: 5px solid var(--gold);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('lp_media/hero_shamba_ceo.jpg') center right / cover no-repeat;
+    filter: brightness(1.04) contrast(1.04) saturate(1.08);
+    transform: scale(1.01);
+  }
+  /* Left-only soft editorial fade so right-side Shamba CEO + loaded papayas stay 100% BRIGHT & VIVID */
+  .hero-fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,20,16,0.93) 0%, rgba(7,26,20,0.82) 38%, rgba(7,26,20,0.32) 62%, rgba(7,26,20,0.04) 100%);
+  }
+  .wrap { width: min(1200px, 92%); margin: 0 auto; position: relative; z-index: 2; }
+  .hero-content { max-width: 650px; padding: 68px 0 58px; color: #fff; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,164,66,0.18); border: 1px solid rgba(242,211,136,0.52);
+    color: var(--gold-lt); padding: 6px 14px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(2.8rem, 5.4vw, 4.35rem);
+    font-weight: 700; line-height: 1.03; margin: 0 0 18px; letter-spacing: -0.01em;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  }
+  .hero h1 em { color: var(--gold-lt); font-style: italic; }
+  .hero-lead {
+    font-size: 17px; color: rgba(244, 248, 246, 0.92);
+    max-width: 580px; margin: 0 0 28px; line-height: 1.62;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .hero-ctas .btn { padding: 14px 28px; font-size: 15px; }
+
+  .hero-metrics {
+    display: grid; grid-template-columns: repeat(4, minmax(115px, 1fr)); gap: 10px;
+    background: rgba(8, 28, 22, 0.72); backdrop-filter: blur(10px);
+    border: 1px solid rgba(242, 211, 136, 0.3); border-radius: 16px; padding: 14px 16px;
+  }
+  .hm-item strong { display: block; font-size: 18px; color: var(--gold-lt); line-height: 1.15; }
+  .hm-item span { display: block; font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 68px 0; }
+  .sec-kicker {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #9E6F16;
+    display: inline-block; margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3rem);
+    color: var(--forest-900); margin: 0 0 12px; line-height: 1.08;
+  }
+  .sec-sub { color: var(--muted); font-size: 16px; max-width: 720px; margin: 0 0 34px; }
+
+  /* Pain-to-Power Contrast Strip */
+  .contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .c-card {
+    border-radius: 20px; padding: 28px 30px; position: relative;
+    border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(10,36,29,0.05);
+  }
+  .c-card.pain { background: #FFF8F7; border-color: #ECCAC6; }
+  .c-card.power { background: linear-gradient(145deg, var(--forest-900), var(--forest-800)); color: #fff; border-color: rgba(212,164,66,0.5); }
+  .c-badge {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .pain .c-badge { background: #FBE4E2; color: var(--red); }
+  .power .c-badge { background: rgba(212,164,66,0.22); color: var(--gold-lt); }
+  .c-card h3 { font-family: var(--font-serif); font-size: 26px; margin: 0 0 14px; line-height: 1.15; }
+  .c-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14.5px; }
+  .c-list li { position: relative; padding-left: 24px; line-height: 1.55; }
+  .pain .c-list li::before { content: "✕"; color: var(--red); font-weight: 800; position: absolute; left: 0; top: 0; }
+  .power .c-list li::before { content: "✓"; color: var(--gold-lt); font-weight: 800; position: absolute; left: 0; top: 0; }
+
+  /* Visual Transformation Photo Gallery (Real KBA + Documentary Cinema) */
+  .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .p-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(10,36,29,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex; flex-direction: column;
+  }
+  .p-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(10,36,29,0.12); }
+  .p-img-wrap { position: relative; height: 225px; overflow: hidden; }
+  .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .p-card:hover .p-img-wrap img { transform: scale(1.05); }
+  .p-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(5, 20, 16, 0.82); color: var(--gold-lt);
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(242,211,136,0.45);
+  }
+  .p-body { padding: 18px 18px 20px; flex: 1; }
+  .p-body h4 { font-family: var(--font-serif); font-size: 21px; color: var(--forest-900); margin: 0 0 6px; line-height: 1.15; }
+  .p-body p { font-size: 13.4px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* Room Experience & Multidisciplinary Faculty (ZERO named tutors — Surprise Reveal!) */
+  .room-section { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .room-split { display: grid; grid-template-columns: 1.12fr 1fr; gap: 34px; align-items: center; }
+  .room-photo {
+    border-radius: 22px; overflow: hidden; box-shadow: 0 22px 48px rgba(5,20,16,0.16);
+    border: 4px solid #fff; position: relative;
+  }
+  .room-photo img { width: 100%; height: auto; display: block; }
+  .room-cap {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    background: rgba(5,20,16,0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(212,164,66,0.45); border-radius: 12px;
+    padding: 12px 15px; color: #fff; font-size: 13px;
+  }
+  .room-cap strong { color: var(--gold-lt); display: block; font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+
+  .faculty-list { display: grid; gap: 12px; margin-top: 18px; }
+  .fac-item {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold);
+    border-radius: 12px; padding: 14px 16px; display: flex; gap: 13px; align-items: flex-start;
+  }
+  .fac-ico {
+    width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px;
+    background: var(--gold-bg); color: var(--forest-900);
+    display: grid; place-items: center; font-size: 18px; font-weight: 800;
+  }
+  .fac-item strong { display: block; color: var(--forest-900); font-size: 14.5px; margin-bottom: 2px; }
+  .fac-item span { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+  /* 3-Module Growth Pathway */
+  .pathway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+  .path-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
+  }
+  .path-card.active {
+    background: var(--forest-900); color: #fff; border: 2px solid var(--gold);
+    box-shadow: 0 14px 32px rgba(5,20,16,0.18);
+  }
+  .path-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .path-card h4 { font-family: var(--font-serif); font-size: 22px; margin: 5px 0 6px; }
+  .path-card p { font-size: 13.2px; margin: 0; color: var(--muted); }
+  .path-card.active p { color: rgba(255,255,255,0.82); }
+
+  /* 3-Step Interactive Registration & Mobile Money Wizard */
+  .wizard-sec {
+    background: linear-gradient(180deg, var(--ivory) 0%, #EFE9DB 100%);
+    padding: 76px 0 88px;
+  }
+  .wiz-shell {
+    max-width: 820px; margin: 0 auto;
+    background: #fff; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 28px 70px rgba(5, 20, 16, 0.14);
+    border: 1.5px solid rgba(212, 164, 66, 0.45);
+  }
+  .wiz-head {
+    background: linear-gradient(135deg, var(--forest-950), var(--forest-900));
+    color: #fff; padding: 28px 34px 24px; border-bottom: 4px solid var(--gold);
+  }
+  .wiz-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .wiz-step-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold-lt); letter-spacing: 0.06em; text-transform: uppercase; }
+  .wiz-left-pill {
+    background: rgba(54, 211, 138, 0.18); color: #8AF0BE;
+    border: 1px solid rgba(54, 211, 138, 0.4); border-radius: 999px;
+    padding: 4px 12px; font-size: 11.5px; font-weight: 700;
+  }
+  .prog-track { height: 8px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .prog-fill { height: 100%; width: 33.3%; background: linear-gradient(90deg, var(--gold), var(--gold-lt)); border-radius: 999px; transition: width 0.35s ease; }
+  .wiz-head h2 { font-family: var(--font-serif); font-size: 30px; margin: 0 0 4px; line-height: 1.1; }
+  .wiz-head p { margin: 0; font-size: 13.8px; color: rgba(255,255,255,0.78); }
+
+  .wiz-body { padding: 30px 34px 34px; }
+  .step-pane { display: none; animation: fadeSlide 0.28s ease; }
+  .step-pane.active { display: block; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--forest-900); }
+  .field input, .field select, .field textarea {
+    padding: 13px 15px; border-radius: 12px; border: 1.5px solid #D7D0C0;
+    font-family: var(--font-sans); font-size: 14.5px; color: var(--ink);
+    background: #FDFCF9; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--forest-700); background: #fff;
+    box-shadow: 0 0 0 4px rgba(29,85,68,0.1);
+  }
+
+  /* Interactive Topic Chips */
+  .topic-group-lbl {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    color: var(--forest-700); text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 14px 0 9px;
+  }
+  .chips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chip {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border-radius: 12px; border: 1.5px solid #DCD5C7;
+    background: #FDFCF9; cursor: pointer; transition: all 0.18s ease; user-select: none;
+  }
+  .chip:hover { border-color: var(--gold); background: var(--gold-bg); }
+  .chip.selected { border-color: var(--forest-900); background: var(--green-bg); box-shadow: 0 4px 12px rgba(22,121,75,0.1); }
+  .chip input { margin-top: 3px; accent-color: var(--forest-900); width: 17px; height: 17px; flex-shrink: 0; }
+  .chip strong { display: block; font-size: 13.4px; color: var(--forest-900); line-height: 1.25; }
+  .chip small { display: block; font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+
+  /* Mobile Money Tabs */
+  .price-banner {
+    background: var(--gold-bg); border: 1.5px solid var(--gold); border-radius: 14px;
+    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .price-banner strong { font-size: 26px; color: var(--forest-900); display: block; line-height: 1.1; }
+  .price-banner span { font-size: 12.5px; color: #6B4D0E; font-weight: 600; }
+  .momo-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .momo-tab {
+    padding: 11px 8px; border-radius: 12px; border: 1.5px solid #D7D0C0;
+    background: #FAF8F2; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    text-align: center; color: var(--ink); transition: all 0.18s ease;
+  }
+  .momo-tab.active { background: var(--forest-900); color: var(--gold-lt); border-color: var(--forest-900); }
+  .momo-box {
+    background: #F6F4ED; border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 16px; font-size: 13.8px;
+  }
+  .momo-num {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; border: 1.5px dashed var(--gold); border-radius: 10px;
+    padding: 10px 15px; font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+    color: var(--forest-900); margin: 8px 0 10px;
+  }
+
+  .wiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .btn-back { background: #EFECE4; color: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; font-size: 13.5px; }
+  .err-msg { color: var(--red); font-size: 13px; font-weight: 700; margin-top: 6px; display: none; }
+
+  /* Success Ticket */
+  .ticket-done { display: none; text-align: center; padding: 12px 6px; }
+  .ticket-badge {
+    width: 68px; height: 68px; border-radius: 50%; background: var(--green-bg); color: var(--green);
+    font-size: 34px; display: grid; place-items: center; margin: 0 auto 14px;
+    border: 2px solid var(--green);
+  }
+  .ticket-card {
+    background: var(--forest-900); color: #fff; border-radius: 18px; padding: 22px 24px;
+    border: 2px solid var(--gold); text-align: left; margin: 18px 0 22px;
+  }
+  .ticket-card h4 { font-family: var(--font-serif); font-size: 24px; color: var(--gold-lt); margin: 0 0 10px; }
+  .tk-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13.5px; }
+  .tk-row:last-child { border: none; }
+
+  /* Footer */
+  footer {
+    background: var(--forest-950); color: rgba(255,255,255,0.72);
+    padding: 36px 24px; text-align: center; font-size: 13px;
+    border-top: 3px solid var(--gold);
+  }
+  footer strong { color: var(--gold-lt); }
+  .admin-bar { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .admin-btn {
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+    padding: 6px 14px; font-size: 11.5px; cursor: pointer; text-decoration: none;
+  }
+
+  @media (max-width: 960px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .room-split, .contrast-grid, .pathway-grid { grid-template-columns: 1fr; }
+    .hero-bg { background-position: 68% center; }
+    .hero-fade { background: linear-gradient(180deg, rgba(5,20,16,0.78) 0%, rgba(5,20,16,0.88) 70%, rgba(5,20,16,0.96) 100%); }
+  }
+  @media (max-width: 640px) {
+    .hero-metrics, .photo-grid, .form-grid, .chips-grid, .momo-tabs { grid-template-columns: 1fr; }
+    .wiz-head, .wiz-body { padding: 22px 18px; }
+    .seat-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand-lock" href="#">
+      <div class="brand-mark">S</div>
+      <div class="brand-txt">
+        <strong>SHAMBA CEO MASTERCLASS</strong>
+        <span>Kilimo Biashara Africa &times; Jenga Wealth</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <div class="seat-pill"><span class="pulse-dot"></span> COHORT 1 &middot; NAFASI 100 TU</div>
+      <a class="btn btn-gold" href="#register">Hifadhi Kiti Chako &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO: CUSTOMER AS THE HERO -->
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="Tanzanian corporate executive overlooking lush commercial papaya farm with drip irrigation"></div>
+  <div class="hero-fade"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">SHAMBA CEO MASTERCLASS &middot; MODULE 1 &middot; JANUARI 2027 &middot; DAR ES SALAAM</div>
+      <h1>Endesha Shamba la Faida &mdash; <em>Bila Kuacha Kazi Yako.</em></h1>
+      <p class="hero-lead">
+        Acha simu za <strong>&ldquo;Boss, tuma pesa leo!&rdquo;</strong> na makato ya mikopo isiyolipa. Jiunge na wataalamu wenzako wenye ajira kupata mfumo kamili wa <strong>soko, maji, fedha, mikopo ya kilimo, na uongozi wa timu</strong> &mdash; uongoze mradi wako kwa uhakika kama <strong>Shamba CEO</strong>.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#register">Anza Usajili (Dakika 1 Tu) &darr;</a>
+        <a class="btn btn-ghost" href="#what-you-master">Ona Utakachovuna Darasani</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hm-item"><strong>TSh 50,000</strong><span>Early Bird (Wiki 1&ndash;2)</span></div>
+        <div class="hm-item"><strong>Nafasi 100</strong><span>Ukomo wa Darasa</span></div>
+        <div class="hm-item"><strong>1-Page Plan</strong><span>Hesabu Zako Halisi</span></div>
+        <div class="hm-item"><strong>Live Acoustic</strong><span>Executive Experience</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PAIN VS TRANSFORMATION -->
+<section>
+  <div class="wrap">
+    <span class="sec-kicker">SAFARI YAKO YA MABADILIKO</span>
+    <h2 class="sec-title">Kwa Nini Wataalamu Wengi Maofisini Hupoteza Pesa Shambani &mdash; na Namna Unavyogeuka Kuwa Shamba CEO</h2>
+    <p class="sec-sub">Hujakosa nia. Hujakosa mtaji. Kinachotenganisha shamba la stress na shamba linalojilipa ni <strong>mfumo unaofanya kazi hata ukiwa kwenye kikao ofisini.</strong></p>
+
+    <div class="contrast-grid">
+      <div class="c-card pain">
+        <span class="c-badge">ZAMANI &middot; KILIMO CHA KUBAHATISHA</span>
+        <h3>Shamba Linalokunyonya Mshahara</h3>
+        <ul class="c-list">
+          <li>Unapokea simu ya <em>&ldquo;Boss, tuma laki tatu haraka!&rdquo;</em> ukiwa katikati ya kikao muhimu.</li>
+          <li>Unapanda kwa kuiga post ya rafiki mtandaoni &mdash; mavuno yanakuta soko limefurika na dalali anakupa bei ya kutupa.</li>
+          <li>Mkopo wa benki unakata nusu ya mshahara kila tarehe 25 wakati maji yalikata mwezi wa tatu.</li>
+          <li>Ulimwamini ndugu au kibarua bila mkataba &mdash; unakuta shamba limevunwa, hakuna daftari wala risiti.</li>
+        </ul>
+      </div>
+      <div class="c-card power">
+        <span class="c-badge">BAADA YA MASTERCLASS &middot; SHAMBA CEO</span>
+        <h3>Shamba Linalojilipa Kama Biashara</h3>
+        <ul class="c-list">
+          <li>Unachagua zao kwa <strong>msimu wa uhaba</strong> na kuthibitisha wanunuzi kabla hujaweka jembe ardhini.</li>
+          <li>Unalinda mshahara wako na familia yako kwanza &mdash; unajua <strong>mtaji wako salama halisi</strong> na kutumia mikopo nafuu ya kilimo kwa hesabu.</li>
+          <li>Unaajiri meneja kwa vigezo, mkataba wa maandishi, na <strong>ripoti ya Ijumaa yenye picha na risiti.</strong></li>
+          <li>Unaondoka darasani ukiwa na <strong>1-Page Decision Sheet</strong> iliyojazwa namba zako mwenyewe: <em>Anza, Chunguza, au Subiri.</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL TRANSFORMATION GALLERY: REAL KBA FARMS + CINEMA LIFESTYLE -->
+<section id="what-you-master" style="padding-top:10px;">
+  <div class="wrap">
+    <span class="sec-kicker">UNACHOKIJENGA DARASANI (MODULE 1: FOUNDATION)</span>
+    <h2 class="sec-title">Nguzo 4 za Vitendo Zinazokupa Udhibiti Kamili Ukiwa Ofisini</h2>
+    <p class="sec-sub">Sio nadharia za vitabuni. Kila kitu kinajengwa juu ya takwimu halisi za masoko, mashamba ya kibiashara Tanzania, na hesabu za benki za wataalamu wenye ajira.</p>
+
+    <div class="photo-grid">
+      <article class="p-card">
+        <div class="p-img-wrap">
+          <img src="lp_media/kba_real_papaya.jpg" alt="Real commercial papaya harvest in Tanzania">
+          <span class="p-tag">NGUZO 01 &middot; SOKO &amp; MSIMU</span>
+        </div>
+        <div class="p-body">
+          <h4>Panga Kwa Msimu wa Uhaba</h4>
+          <p>Jifunze kuthibitisha wanunuzi watatu halisi, ubora wa bidhaa, na bei ya chini kabisa kabla ya kutoa mtaji wako.</p>
+        </div>
+      </article>
+
+      <article class="p-card">
+        <div class="p-img-wrap">
+          <img src="lp_media/kba_real_drip.jpg" alt="Real commercial drip irrigation installation">
+          <span class="p-tag">NGUZO 02 &middot; MAJI &amp; BAJETI</span>
+        </div>
+        <div class="p-body">
+          <h4>Hesabu Kamili ya Msimu</h4>
+          <p>Pima maji ya kiangazi na upange mtaji wa kuanzia (Capex) + gharama za miezi 4&ndash;5 (Opex) usikwame mwezi wa tatu.</p>
+        </div>
+      </article>
+
+      <article class="p-card">
+        <div class="p-img-wrap">
+          <img src="lp_media/story_couple_orchard.jpg" alt="Executive couple walking peacefully through thriving orchard">
+          <span class="p-tag">NGUZO 03 &middot; FEDHA &amp; MIKOPO</span>
+        </div>
+        <div class="p-body">
+          <h4>Linda Mshahara &amp; Kopa Kwa Akili</h4>
+          <p>Tenganisha akiba ya familia na mtaji wa shamba; fahamu jinsi ya kufanya mradi wako ukubalike kwenye mikopo nafuu ya kilimo.</p>
+        </div>
+      </article>
+
+      <article class="p-card">
+        <div class="p-img-wrap">
+          <img src="lp_media/story_greenhouse.jpg" alt="Executive inspecting sunlit commercial greenhouse">
+          <span class="p-tag">NGUZO 04 &middot; TIMU &amp; KUSTAAFU</span>
+        </div>
+        <div class="p-body">
+          <h4>Uongozi wa Timu &amp; Urithi Salama</h4>
+          <p>Mikataba ya wasimamizi, ripoti za wiki, na ramani salama ya kuandaa kiinua mgongo chako miaka 3&ndash;5 kabla ya kustaafu.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- THE EXECUTIVE ROOM & SURPRISE MULTIDISCIPLINARY FACULTY (ZERO NAMED TUTORS!) -->
+<section class="room-section">
+  <div class="wrap">
+    <div class="room-split">
+      <div class="room-photo">
+        <img src="lp_media/exec_room_energy.jpg" alt="Tanzanian professionals collaborating inside executive masterclass room">
+        <div class="room-cap">
+          <strong>EXECUTIVE COHORT ENVIRONMENT &middot; DAR ES SALAAM</strong>
+          Hapa wewe si msikilizaji wa hotuba ndefu. Unaungana na wataalamu wenzako 100 kufanya maamuzi halisi mezani, kubadilishana uzoefu, na kupata burudani mwanana ya live acoustic music!
+        </div>
+      </div>
+
+      <div>
+        <span class="sec-kicker">TAASISI YENYE UJUZI MPANA (SURPRISE FACULTY REVEAL)</span>
+        <h2 class="sec-title">Unaongozwa na Timu ya Wataalamu Wazoefu &mdash; Sio Mtu Mmoja</h2>
+        <p style="color:var(--muted); font-size:15px; margin:0 0 10px;">
+          Tumekuandalia mchanganyiko adimu wa wataalamu wenye uzoefu wa miaka mingi katika fani 4 zinazotegemeana &mdash; <strong>majina yao ni surprise ya kipekee siku ya darasa</strong> ili uzingatie thamani utakayoondoka nayo:
+        </p>
+
+        <div class="faculty-list">
+          <div class="fac-item">
+            <div class="fac-ico">🌱</div>
+            <div>
+              <strong>Wataalamu wa Kilimo Biashara &amp; Mifumo ya Shamba</strong>
+              <span>Uzoefu wa moja kwa moja mashambani Tanzania: drip irrigation, greenhouses, kalenda za masoko na uzalishaji wa kibiashara.</span>
+            </div>
+          </div>
+          <div class="fac-item">
+            <div class="fac-ico">🏦</div>
+            <div>
+              <strong>Wataalamu wa Benki, Mikopo ya Kilimo &amp; Fedha Binafsi</strong>
+              <span>Uzoefu wa sekta ya kibenki Tanzania: kulinda mshahara, uwiano wa madeni, na namna ya kufanya shamba liwe bankable.</span>
+            </div>
+          </div>
+          <div class="fac-item">
+            <div class="fac-ico">🤝</div>
+            <div>
+              <strong>Wataalamu wa Uongozi wa Timu (HR) &amp; Maandalizi ya Kustaafu</strong>
+              <span>Uajiri wa wasimamizi waaminifu, motisha zinazolingana na mavuno, na kujenga mali isiyotegemea uwepo wako kila siku.</span>
+            </div>
+          </div>
+          <div class="fac-item">
+            <div class="fac-ico">🎸</div>
+            <div>
+              <strong>Live Acoustic Edu-Entertainment</strong>
+              <span>Mapumziko ya dakika 10 za muziki mwanana wa live kukufanya ubaki na nguvu, ubunifu na networking ya hali ya juu.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-MODULE ROADMAP -->
+    <div class="pathway-grid">
+      <div class="path-card active">
+        <div class="path-num">HATUA YA 1 &middot; INAFUNGULIWA JANUARI 2027</div>
+        <h4>Shamba CEO Masterclass (Module 1)</h4>
+        <p><strong>Foundation &amp; Decision System:</strong> Soko, maji, bajeti ya msimu, ulinzi wa mshahara, mikopo ya kilimo, HR &amp; 1-Page Decision Sheet.</p>
+      </div>
+      <div class="path-card">
+        <div class="path-num">HATUA YA 2 &middot; ADVANCED FIELD LAB</div>
+        <h4>Shamba CEO (Module 2)</h4>
+        <p><strong>Harvest-Day Field Immersion:</strong> Ziara ya moja kwa moja kwenye mashamba ya mfano yenye mazao, ukaguzi wa drip, na mazoezi ya mavuno.</p>
+      </div>
+      <div class="path-card">
+        <div class="path-num">HATUA YA 3 &middot; SCALE &amp; LEGACY</div>
+        <h4>Shamba CEO (Module 3)</h4>
+        <p><strong>Scaling &amp; Managed Assets:</strong> Kupanua ekari, kuandaa nyaraka za mkopo wa benki, na usimamizi wa kitaalamu wa shamba lako ukiwa kazini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STEP PROGRESSIVE REGISTRATION & DIRECT MOBILE MONEY WIZARD -->
+<section class="wizard-sec" id="register">
+  <div class="wrap">
+    <div style="text-align:center; max-width:680px; margin:0 auto 30px;">
+      <span class="sec-kicker">HIFADHI NAFASI YAKO NDANI YA DAKIKA 1</span>
+      <h2 class="sec-title">Usajili wa Shamba CEO Masterclass (Module 1)</h2>
+      <p style="color:var(--muted); margin:0; font-size:15px;">Hatua 3 fupi na za haraka. Chagua mada unazopenda tutayarishe kwa ajili yako kisha funga kiti chako kwa M-Pesa, Mixx by Yas, au Airtel Money.</p>
+    </div>
+
+    <div class="wiz-shell">
+      <div class="wiz-head">
+        <div class="wiz-top-row">
+          <div class="wiz-step-lbl" id="wizStepLabel">HATUA 1 KATI YA 3 &middot; TAARIFA ZAKO FUPI</div>
+          <div class="wiz-left-pill" id="wizLeftPill">Zimebaki hatua 2 fupi</div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <h2 id="wizHeading">Tuambie Kidogo Kukuhusu</h2>
+        <p id="wizSub">Hii hutusaidia kuandaa mifano halisi inayoendana na ratiba na malengo yako kama mtaalamu.</p>
+      </div>
+
+      <div class="wiz-body">
+        <form id="ceoForm" novalidate>
+
+          <!-- STEP 1: QUICK IDENTITY -->
+          <div class="step-pane active" id="pane1">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f_name">Jina Lako Kamili *</label>
+                <input id="f_name" type="text" placeholder="Mfano: Neema Mwakasege" required>
+              </div>
+              <div class="field">
+                <label for="f_phone">Namba ya WhatsApp / Simu *</label>
+                <input id="f_phone" type="tel" placeholder="Mfano: 0763 000 000" required>
+              </div>
+              <div class="field">
+                <label for="f_email">Barua Pepe (Email)</label>
+                <input id="f_email" type="email" placeholder="jina@kampuni.co.tz">
+              </div>
+              <div class="field">
+                <label for="f_role">Kazi / Taaluma Yako *</label>
+                <select id="f_role" required>
+                  <option value="">-- Chagua sekta yako --</option>
+                  <option>Benki / Fedha / Uhasibu</option>
+                  <option>Meneja / Mkurugenzi / Corporate</option>
+                  <option>Afya / Daktari / Mfamasia</option>
+                  <option>Uhandisi / IT / Mawasiliano</option>
+                  <option>Mtumishi wa Umma / Taasisi</option>
+                  <option>Mjasiriamali / Mmiliki wa Biashara</option>
+                  <option>Diaspora / Mtaalamu Nje ya Nchi</option>
+                  <option>Nyingine</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="f_stage">Hali Yako ya Sasa Kwenye Kilimo Biashara *</label>
+                <select id="f_stage" required>
+                  <option value="">-- Chagua inayokuhusu zaidi --</option>
+                  <option>Nina mpango wa kuanza (bado sijaingia shambani)</option>
+                  <option>Nina ardhi/shamba tayari lakini bado halizalishi vizuri</option>
+                  <option>Ninaendesha shamba kwa simu — nataka mfumo wa kuondoa stress</option>
+                  <option>Najiandaa kustaafu ndani ya miaka 1–5 ijayo</option>
+                </select>
+              </div>
+            </div>
+            <div class="err-msg" id="err1">Tafadhali jaza Jina, Namba ya WhatsApp, Taaluma na Hali yako ya sasa ili kuendelea.</div>
+            <div class="wiz-actions">
+              <span style="font-size:12.5px; color:var(--muted);">🔒 Taarifa zako ni siri na salama.</span>
+              <button type="button" class="btn btn-gold" onclick="goStep(2)">Endelea Hatua ya 2 &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: DEMAND-LED TOPICS + CUSTOM BOX -->
+          <div class="step-pane" id="pane2">
+            <p style="margin:0 0 8px; font-size:14px; color:var(--muted);">Weka alama (✓) kwenye mada unazotaka tuzipe kipaumbele darasani (chagua 2 au zaidi):</p>
+
+            <div class="topic-group-lbl">A. Kilimo Biashara, Soko &amp; Mifumo ya Shamba</div>
+            <div class="chips-grid">
+              <label class="chip"><input type="checkbox" name="topic" value="Zao la Faida & Msimu wa Uhaba"><div><strong>Zao la Faida &amp; Msimu wa Uhaba</strong><small>Jinsi ya kuepuka soko lililofurika &amp; kuthibitisha wanunuzi</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Maji, Drip & Bajeti Kamili ya Msimu"><div><strong>Maji, Drip &amp; Bajeti ya Msimu</strong><small>Hesabu halisi za miezi 4–5 usikwame katikati</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Udhibiti wa Shamba Ukiwa Ofisini"><div><strong>Udhibiti wa Shamba Ukiwa Ofisini</strong><small>Ripoti za picha kila Ijumaa, kudhibiti wizi &amp; matumizi</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Kufufua Shamba Linalolegalega"><div><strong>Kufufua Shamba Linalolegalega</strong><small>Uchunguzi wa ardhi, udongo, na mpango wa uokoaji</small></div></label>
+            </div>
+
+            <div class="topic-group-lbl">B. Fedha, Benki, Uongozi wa Timu &amp; Maandalizi ya Kustaafu</div>
+            <div class="chips-grid">
+              <label class="chip"><input type="checkbox" name="topic" value="Kulinda Mshahara & Capital Ring-Fence"><div><strong>Kulinda Mshahara &amp; Bajeti ya Familia</strong><small>Kiasi salama cha kuwekeza bila kuhatarisha nyumba</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Mikopo Nafuu ya Kilimo (Bankability)"><div><strong>Mikopo Nafuu ya Kilimo (Bankability)</strong><small>Vigezo vya benki &amp; kuepuka mtego wa makato ya mshahara</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Kuajiri & Kusimamia Meneja wa Shamba (HR)"><div><strong>Kuajiri &amp; Kusimamia Meneja (HR)</strong><small>Mikataba ya kazi, KPI za wiki &amp; motisha za mavuno</small></div></label>
+              <label class="chip"><input type="checkbox" name="topic" value="Ramani ya Kustaafu Kwa Heshima"><div><strong>Ramani ya Kustaafu Kwa Heshima</strong><small>Kujenga mali ya kilimo biashara kabla ya kiinua mgongo</small></div></label>
+            </div>
+
+            <div class="field full" style="margin-top:16px;">
+              <label for="f_custom">Je, kuna zao maalumu au changamoto yako binafsi unayotaka ijibiwe darasani? (Hiari)</label>
+              <textarea id="f_custom" rows="2" placeholder="Mfano: Nataka kujua hesabu halisi za eka 2 za papai Bagamoyo, au jinsi ya kumsimamia meneja nikiwa safarini..."></textarea>
+            </div>
+            <div class="err-msg" id="err2">Tafadhali chagua angalau mada 1 hapo juu ili tuandae darasa lako vizuri.</div>
+            <div class="wiz-actions">
+              <button type="button" class="btn-back" onclick="goStep(1)">&larr; Rudi Nyuma</button>
+              <button type="button" class="btn btn-gold" onclick="goStep(3)">Endelea Kwenye Malipo (Hatua ya Mwisho) &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: DIRECT MOBILE MONEY CHECKOUT -->
+          <div class="step-pane" id="pane3">
+            <div class="price-banner">
+              <div>
+                <span>EARLY BIRD TICKET &middot; WIKI 1&ndash;2 (KABLA HAIJAPANDA TSh 70,000)</span>
+                <strong>TSh 50,000 / Mshiriki</strong>
+              </div>
+              <div style="text-align:right;">
+                <span style="display:block; color:var(--forest-900); font-weight:800;">Dar es Salaam &middot; Januari 2027</span>
+                <span>Inajumuisha Workbook, 1-Page Decision Sheet &amp; Refreshments</span>
+              </div>
+            </div>
+
+            <div class="momo-tabs" role="tablist">
+              <button type="button" class="momo-tab active" data-net="mpesa" onclick="selectMomo('mpesa')">M-Pesa</button>
+              <button type="button" class="momo-tab" data-net="mixx" onclick="selectMomo('mixx')">Mixx by Yas</button>
+              <button type="button" class="momo-tab" data-net="airtel" onclick="selectMomo('airtel')">Airtel Money</button>
+              <button type="button" class="momo-tab" data-net="waitlist" onclick="selectMomo('waitlist')">Priority Waitlist</button>
+            </div>
+
+            <div class="momo-box" id="momoInstructions">
+              <strong>Hatua za Malipo — Vodacom M-Pesa:</strong>
+              <div class="momo-num">0763 071 007 &nbsp;<span style="font-size:12px; font-weight:600; color:var(--muted);">(Kilimo Biashara / Shamba CEO Desk)</span></div>
+              <div>1. Piga <strong>*150*00#</strong> &rarr; Tuma Pesa / Lipa Kwa Simu &rarr; Weka <strong>TSh 50,000</strong>.<br>
+              2. Weka namba ya muamala (Transaction ID) hapa chini ili tiketi yako ithibitishwe papo hapo.</div>
+            </div>
+
+            <div class="form-grid" id="payRefRow">
+              <div class="field">
+                <label for="f_tx">Namba ya Muamala (Transaction ID / SMS Ref) *</label>
+                <input id="f_tx" type="text" placeholder="Mfano: BKL98234XY">
+              </div>
+              <div class="field">
+                <label for="f_payphone">Namba Iliyofanya Malipo</label>
+                <input id="f_payphone" type="tel" placeholder="Kama ni tofauti na namba ya WhatsApp">
+              </div>
+            </div>
+
+            <div class="err-msg" id="err3">Tafadhali weka Namba ya Muamala (au chagua Priority Waitlist kama utalipa punde tarehe ikitangazwa).</div>
+            <div class="wiz-actions">
+              <button type="button" class="btn-back" onclick="goStep(2)">&larr; Badilisha Mada</button>
+              <button type="submit" class="btn btn-gold" id="submitBtn">Kamilisha &amp; Hifadhi Kiti Changu ✓</button>
+            </div>
+          </div>
+
+          <!-- CONFIRMATION TICKET -->
+          <div class="ticket-done" id="ticketDone">
+            <div class="ticket-badge">✓</div>
+            <h3 style="font-family:var(--font-serif); font-size:32px; color:var(--forest-900); margin:0 0 6px;">Hongera, Shamba CEO!</h3>
+            <p style="color:var(--muted); margin:0 auto; max-width:540px; font-size:14.5px;">Usajili wako umerekodiwa kikamilifu. Bofya kitufe cha WhatsApp hapa chini kutuma uthibitisho wa tiketi yako papo hapo kwenye dawati letu.</p>
+            <div class="ticket-card" id="ticketSummary"></div>
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <a class="btn btn-gold" id="waConfirmBtn" target="_blank" rel="noopener">Thibitisha Kwenye WhatsApp (0763 071 007) &rarr;</a>
+              <button type="button" class="btn btn-forest" onclick="window.print()">Hifadhi / Print Tiketi</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><strong>SHAMBA CEO MASTERCLASS</strong> &middot; Kilimo Biashara Africa &times; Jenga Wealth &middot; Dar es Salaam, Tanzania</div>
+  <div style="margin-top:5px;">Dawati la Huduma kwa Wateja (WhatsApp): <strong>+255 763 071 007</strong> &middot; &ldquo;Shamba Lisiwe Stress. Liwe Biashara.&rdquo;</div>
+  <div class="admin-bar">
+    <button type="button" class="admin-btn" onclick="exportLeadsCsv()">⬇ Export Registered Leads (CSV · <span id="leadCount">0</span>)</button>
+    <a class="admin-btn" href="submission-pack.html">Submission Hub</a>
+  </div>
+</footer>
+
+<script>
+let currentStep = 1;
+let selectedNet = 'mpesa';
+const STORAGE_KEY = 'shamba_ceo_m1_leads_v3';
+
+const STEP_META = {
+  1: {
+    lbl: 'HATUA 1 KATI YA 3 · TAARIFA ZAKO FUPI',
+    left: 'Zimebaki hatua 2 fupi',
+    pct: '33.3%',
+    h: 'Tuambie Kidogo Kukuhusu',
+    sub: 'Hii hutusaidia kuandaa mifano halisi inayoendana na ratiba na malengo yako kama mtaalamu.'
+  },
+  2: {
+    lbl: 'HATUA 2 KATI YA 3 · CHAGUA MADA UNAZOHITAJI',
+    left: 'Imebaki hatua 1 tu!',
+    pct: '66.6%',
+    h: 'Ungependa Kujifunza Nini Zaidi?',
+    sub: 'Mada utakazochagua hapa zinasaidia kuboresha darasa la Module 1 na kuandaa Advanced Modules 2 & 3.'
+  },
+  3: {
+    lbl: 'HATUA 3 KATI YA 3 · HIFADHI KITI CHAKO',
+    left: 'Hatua ya mwisho · Sekunde 20!',
+    pct: '100%',
+    h: 'Kamilisha Malipo ya Early Bird (TSh 50,000)',
+    sub: 'Chagua mtandao wako wa simu au jiunge na Priority Waitlist kupata kipaumbele cha kiti.'
+  }
+};
+
+const MOMO_COPY = {
+  mpesa: {
+    title: 'Hatua za Malipo — Vodacom M-Pesa:',
+    num: '0763 071 007',
+    note: '(Kilimo Biashara / Shamba CEO Desk)',
+    steps: '1. Piga <strong>*150*00#</strong> &rarr; Tuma Pesa / Lipa Kwa Simu &rarr; Weka <strong>TSh 50,000</strong>.<br>2. Weka namba ya muamala (Transaction ID) hapa chini ili tiketi yako ithibitishwe papo hapo.'
+  },
+  mixx: {
+    title: 'Hatua za Malipo — Mixx by Yas (Tigo Pesa):',
+    num: '0763 071 007',
+    note: '(Tuma Kwenda Mitandao Mingine / Lipa Namba)',
+    steps: '1. Piga <strong>*150*01#</strong> &rarr; Tuma Pesa (Mitandao Mingine &rarr; M-Pesa <strong>0763 071 007</strong>) kiasi <strong>TSh 50,000</strong>.<br>2. Weka namba ya muamala hapa chini kufunga nafasi yako papo hapo.'
+  },
+  airtel: {
+    title: 'Hatua za Malipo — Airtel Money:',
+    num: '0763 071 007',
+    note: '(Tuma Kwenda Mitandao Mingine / Lipa Namba)',
+    steps: '1. Piga <strong>*150*60#</strong> &rarr; Tuma Pesa (Mitandao Mingine &rarr; M-Pesa <strong>0763 071 007</strong>) kiasi <strong>TSh 50,000</strong>.<br>2. Ingiza namba ya kumbukumbu ya muamala hapa chini.'
+  },
+  waitlist: {
+    title: 'Priority VIP Waitlist (Lipa Punde Tarehe & Ukumbi Vikithibitishwa):',
+    num: 'BURE KUJIUNGA · EARLY BIRD LOCK',
+    note: '(Kipaumbele cha Saa 48 kwa TSh 50,000)',
+    steps: 'Unapata haki ya kwanza ya kulipa <strong>TSh 50,000</strong> kabla tiketi hazijafunguliwa kwa umma na kabla hazijapanda TSh 70,000. Hakuna muamala unaohitajika sasa.'
+  }
+};
+
+// Chip visual toggle
+document.querySelectorAll('.chip input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.closest('.chip').classList.toggle('selected', cb.checked);
+  });
+});
+
+function selectMomo(net) {
+  selectedNet = net;
+  document.querySelectorAll('.momo-tab').forEach(b => b.classList.toggle('active', b.dataset.net === net));
+  const c = MOMO_COPY[net];
+  document.getElementById('momoInstructions').innerHTML =
+    `<strong>${c.title}</strong><div class="momo-num">${c.num} &nbsp;<span style="font-size:12px; font-weight:600; color:var(--muted);">${c.note}</span></div><div>${c.steps}</div>`;
+  document.getElementById('payRefRow').style.display = (net === 'waitlist') ? 'none' : 'grid';
+  document.getElementById('submitBtn').textContent = (net === 'waitlist')
+    ? 'Jiunge na Priority VIP Waitlist ✓'
+    : 'Kamilisha & Hifadhi Kiti Changu ✓';
+  document.getElementById('err3').style.display = 'none';
+}
+
+function goStep(target) {
+  document.getElementById('err1').style.display = 'none';
+  document.getElementById('err2').style.display = 'none';
+  if (target > currentStep) {
+    if (currentStep === 1) {
+      const n = document.getElementById('f_name').value.trim();
+      const p = document.getElementById('f_phone').value.trim();
+      const r = document.getElementById('f_role').value;
+      const s = document.getElementById('f_stage').value;
+      if (!n || !p || !r || !s) {
+        document.getElementById('err1').style.display = 'block';
+        return;
+      }
+    }
+    if (currentStep === 2) {
+      const checked = document.querySelectorAll('input[name="topic"]:checked').length;
+      const custom = document.getElementById('f_custom').value.trim();
+      if (checked === 0 && !custom) {
+        document.getElementById('err2').style.display = 'block';
+        return;
+      }
+    }
+  }
+  currentStep = target;
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('pane' + target).classList.add('active');
+  const m = STEP_META[target];
+  document.getElementById('wizStepLabel').textContent = m.lbl;
+  document.getElementById('wizLeftPill').textContent = m.left;
+  document.getElementById('progFill').style.width = m.pct;
+  document.getElementById('wizHeading').textContent = m.h;
+  document.getElementById('wizSub').textContent = m.sub;
+  document.getElementById('register').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function getLeads() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+}
+function updateLeadCount() {
+  document.getElementById('leadCount').textContent = getLeads().length;
+}
+updateLeadCount();
+
+document.getElementById('ceoForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const tx = document.getElementById('f_tx').value.trim();
+  if (selectedNet !== 'waitlist' && !tx) {
+    document.getElementById('err3').style.display = 'block';
+    return;
+  }
+  const topics = Array.from(document.querySelectorAll('input[name="topic"]:checked')).map(x => x.value);
+  const custom = document.getElementById('f_custom').value.trim();
+  const code = 'CEO-' + Math.floor(100000 + Math.random() * 900000);
+  const rec = {
+    code,
+    date: new Date().toISOString(),
+    name: document.getElementById('f_name').value.trim(),
+    phone: document.getElementById('f_phone').value.trim(),
+    email: document.getElementById('f_email').value.trim(),
+    role: document.getElementById('f_role').value,
+    stage: document.getElementById('f_stage').value,
+    topics: topics.join('; '),
+    custom,
+    method: selectedNet.toUpperCase(),
+    txRef: selectedNet === 'waitlist' ? 'VIP-WAITLIST' : tx,
+    payPhone: document.getElementById('f_payphone').value.trim() || document.getElementById('f_phone').value.trim()
+  };
+
+  const leads = getLeads();
+  leads.push(rec);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); } catch {}
+  updateLeadCount();
+
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('wizStepLabel').textContent = 'USAJILI UMEKAMILIKA · SHAMBA CEO MASTERCLASS';
+  document.getElementById('wizLeftPill').textContent = 'Kiti Kimehifadhiwa ✓';
+  document.getElementById('wizHeading').textContent = 'Karibu Shamba CEO Masterclass!';
+  document.getElementById('wizSub').textContent = 'Hifadhi kumbukumbu yako hapa chini na utume ujumbe mfupi wa WhatsApp kukamilisha uthibitisho.';
+
+  document.getElementById('ticketSummary').innerHTML = `
+    <h4>TIKETI: ${rec.code}</h4>
+    <div class="tk-row"><span>Mshiriki</span><strong>${rec.name}</strong></div>
+    <div class="tk-row"><span>Programu</span><strong>Shamba CEO Masterclass (Module 1 · Jan 2027)</strong></div>
+    <div class="tk-row"><span>Taaluma</span><strong>${rec.role}</strong></div>
+    <div class="tk-row"><span>Mada Ulizochagua</span><strong>${rec.topics || 'Mada Binafsi'}</strong></div>
+    <div class="tk-row"><span>Malipo / Hali</span><strong>${rec.method} &middot; ${rec.txRef}</strong></div>
+  `;
+
+  const waMsg = encodeURIComponent(
+    `Habari! Nimejisajili Shamba CEO Masterclass (Module 1).\n` +
+    `Kumbukumbu: ${rec.code}\nJina: ${rec.name}\nTaaluma: ${rec.role}\n` +
+    `Mada: ${rec.topics}${rec.custom ? ' | Mengineyo: ' + rec.custom : ''}\n` +
+    `Malipo: ${rec.method} (${rec.txRef})`
+  );
+  document.getElementById('waConfirmBtn').href = `https://wa.me/255763071007?text=${waMsg}`;
+  document.getElementById('ticketDone').style.display = 'block';
+});
+
+function exportLeadsCsv() {
+  const leads = getLeads();
+  if (!leads.length) { alert('Bado hakuna usajili uliohifadhiwa kwenye browser hii.'); return; }
+  const cols = ['code','date','name','phone','email','role','stage','topics','custom','method','txRef','payPhone'];
+  const csv = [cols.join(',')].concat(
+    leads.map(r => cols.map(c => `"${String(r[c] || '').replace(/"/g, '""')}"`).join(','))
+  ).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Shamba_CEO_Masterclass_Registrations.csv';
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Shamba CEO Masterclass — Co-Founders' Mobile Review Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest-dk: #051410; --forest: #0A241D; --forest-md: #143D31;
+    --gold: #D4A442; --gold-lt: #F2D388; --gold-bg: #FCF6E6;
+    --ivory: #FAF8F2; --ink: #131E1A; --muted: #52645D; --line: #E0D9CA;
+    --green: #16794B; --green-bg: #E7F7EE;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); background: var(--ivory); color: var(--ink); line-height: 1.55; }
+
+  .hero {
+    background: radial-gradient(circle at 85% 15%, rgba(212,164,66,0.22), transparent 45%),
+                linear-gradient(135deg, var(--forest-dk) 0%, var(--forest) 65%, var(--forest-md) 100%);
+    color: #fff; padding: 34px 20px 30px; border-bottom: 5px solid var(--gold);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-lt);
+    background: rgba(212,164,66,0.16); border: 1px solid rgba(242,211,136,0.45);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 10px; line-height: 1.08; }
+  .hero p { color: rgba(236, 245, 241, 0.88); max-width: 760px; margin: 0 0 20px; font-size: 15px; }
+
+  .quick-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: all 0.2s ease;
+  }
+  .btn-gold { background: linear-gradient(135deg, var(--gold-lt), var(--gold)); color: var(--forest-dk); box-shadow: 0 6px 18px rgba(212,164,66,0.32); }
+  .btn-gold:hover { transform: translateY(-2px); }
+  .btn-glass { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.28); }
+  .btn-forest { background: var(--forest); color: #fff; }
+  .btn-forest:hover { background: var(--forest-md); }
+  .btn-outline { background: #fff; color: var(--forest); border-color: var(--forest); }
+  .btn-wa { background: #168A4E; color: #fff; }
+
+  main { padding: 30px 20px 72px; }
+  .sec-head { margin: 36px 0 16px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-head span { display: block; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #9A6B13; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sec-head h2 { font-family: var(--serif); font-size: 28px; color: var(--forest); margin: 2px 0 0; line-height: 1.15; }
+
+  /* Featured Landing Page Preview Banner */
+  .lp-feature {
+    background: #fff; border: 2px solid var(--gold); border-radius: 20px; overflow: hidden;
+    display: grid; grid-template-columns: 1.05fr 1fr; box-shadow: 0 14px 36px rgba(5,20,16,0.09);
+  }
+  .lp-feature img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; display: block; }
+  .lp-feature-body { padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .lp-feature-body h3 { font-family: var(--serif); font-size: 28px; color: var(--forest); margin: 0; line-height: 1.1; }
+  .lp-feature-body p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* Video Ad Theater Grid */
+  .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .v-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 10px 26px rgba(5,20,16,0.06); display: flex; flex-direction: column;
+  }
+  .v-card video { width: 100%; aspect-ratio: 9 / 16; background: #051410; display: block; object-fit: cover; }
+  .v-meta { padding: 14px 15px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .v-tag { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--green); background: var(--green-bg); padding: 3px 8px; border-radius: 999px; display: inline-block; margin-bottom: 5px; }
+  .v-meta h4 { font-family: var(--serif); font-size: 20px; color: var(--forest); margin: 0 0 4px; line-height: 1.15; }
+  .v-meta p { font-size: 12.6px; color: var(--muted); margin: 0; }
+
+  /* Documents & Deck Grid */
+  .doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .d-card {
+    background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--forest);
+    border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    box-shadow: 0 8px 22px rgba(5,20,16,0.05);
+  }
+  .d-card.gold { border-top-color: var(--gold); }
+  .d-card.green { border-top-color: var(--green); }
+  .d-tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-bottom: 8px; background: var(--gold-bg); color: #7C5100; }
+  .d-card h3 { font-family: var(--serif); font-size: 22px; color: var(--forest); margin: 0 0 6px; line-height: 1.15; }
+  .d-card p { font-size: 13.4px; color: var(--muted); margin: 0; }
+  .d-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .d-actions .btn { padding: 8px 14px; font-size: 12.5px; }
+
+  /* Feedback Footer Banner */
+  .fb-banner {
+    margin-top: 40px; background: linear-gradient(135deg, var(--forest-dk), var(--forest));
+    color: #fff; border-radius: 20px; padding: 28px 28px; border: 2px solid var(--gold);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  }
+  .fb-banner h3 { font-family: var(--serif); font-size: 28px; color: var(--gold-lt); margin: 0 0 4px; }
+  .fb-banner p { margin: 0; color: rgba(255,255,255,0.85); font-size: 14px; max-width: 620px; }
+
+  @media (max-width: 980px) {
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .lp-feature { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .video-grid, .doc-grid { grid-template-columns: 1fr; }
+    .hero { padding: 26px 16px 24px; }
+    main { padding: 22px 14px 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PRIVATE CO-FOUNDERS' REVIEW PORTAL &middot; MOBILE-READY &middot; DEC 2026</div>
+    <h1>Shamba CEO Masterclass &mdash; Complete Review Pack</h1>
+    <p>Every deliverable from our 12 December Co-Founders' Session is live below so you can review the customer landing page, watch all 4 V2 dialogue video commercials, swipe through the 10-slide deck, and read all plans &amp; research straight from your phone.</p>
+    <div class="quick-nav">
+      <a class="btn btn-gold" href="./register.html">&#9733; Open Live Landing Page</a>
+      <a class="btn btn-glass" href="#videos">&#9654; Watch 4 Video Ads</a>
+      <a class="btn btn-glass" href="./slides.html">&#128202; View 10-Slide Deck</a>
+      <a class="btn btn-glass" href="#docs">&#128196; Read All 6 Plans &amp; Reports</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: LIVE CUSTOMER LANDING PAGE -->
+  <div class="sec-head">
+    <span>01 &middot; LIVE CUSTOMER-FACING REGISTRATION &amp; MOBILE MONEY FLOW</span>
+    <h2>Test the Shamba CEO Masterclass Landing Page on Your Phone</h2>
+  </div>
+  <div class="lp-feature">
+    <img src="./lp_media/hero_shamba_ceo.jpg" alt="Shamba CEO Masterclass Hero Preview">
+    <div class="lp-feature-body">
+      <span class="d-tag" style="align-self:flex-start;">CUSTOMER-AS-HERO &middot; 3-STEP WIZARD + MOBILE MONEY</span>
+      <h3>Shamba CEO Masterclass (Module 1: Foundation)</h3>
+      <p>Designed to make the busy professional the hero &mdash; zero named tutors (surprise multidisciplinary faculty reveal), real Tanzanian farm photography, 3-step progressive registration (<code>Step 1 of 3 &rarr; Step 3</code>), tickable proposed topics + open custom topic box, and direct M-Pesa / Mixx by Yas / Airtel Money checkout.</p>
+      <div class="d-actions">
+        <a class="btn btn-gold" href="./register.html">Open &amp; Test Landing Page &rarr;</a>
+        <a class="btn btn-outline" href="./tools/participant-workbook.html">Test Interactive Decision Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 4 V2 CREATIVE DIALOGUE VIDEO ADS -->
+  <div class="sec-head" id="videos">
+    <span>02 &middot; WATCH DIRECTLY ON YOUR PHONE (TAP PLAY WITH SOUND ON!)</span>
+    <h2>4 Brand-New V2 Dialogue &amp; Motion Video Commercials</h2>
+  </div>
+  <p style="color:var(--muted); margin:-6px 0 18px; font-size:14px;">Built with real multi-actor Swahili dialogue, telephone audio filtering, live animated phone/SMS/WhatsApp motion UI, Foley sound effects, and real KBA commercial farm footage &mdash; zero passive narrator-over-slideshow feel and zero named tutors on screen.</p>
+
+  <div class="video-grid">
+    <article class="v-card">
+      <video controls playsinline preload="metadata" poster="./lp_media/hero_shamba_ceo.jpg">
+        <source src="./videos/V2_AD01_Simu_ya_Kikao.mp4" type="video/mp4">
+      </video>
+      <div class="v-meta">
+        <div>
+          <span class="v-tag">V2 AD 01 &middot; 56s</span>
+          <h4>&ldquo;Simu ya Kikao&rdquo;</h4>
+          <p>Live boardroom ringtone, 2-way Caretaker vs. Boss phone call, live cash-drain ticker &amp; real KBA harvest proof.</p>
+        </div>
+        <a class="btn btn-outline" style="width:100%; padding:8px;" href="./videos/V2_AD01_Simu_ya_Kikao.mp4" download>&#11015; Download MP4</a>
+      </div>
+    </article>
+
+    <article class="v-card">
+      <video controls playsinline preload="metadata" poster="./lp_media/story_couple_orchard.jpg">
+        <source src="./videos/V2_AD02_Tarehe25_Makato.mp4" type="video/mp4">
+      </video>
+      <div class="v-meta">
+        <div>
+          <span class="v-tag">V2 AD 02 &middot; 54s</span>
+          <h4>&ldquo;Tarehe 25: Makato&rdquo;</h4>
+          <p>Live dropping Bank SMS lockscreen, draining salary bar, wife &amp; husband car dialogue &amp; split-screen KBA proof.</p>
+        </div>
+        <a class="btn btn-outline" style="width:100%; padding:8px;" href="./videos/V2_AD02_Tarehe25_Makato.mp4" download>&#11015; Download MP4</a>
+      </div>
+    </article>
+
+    <article class="v-card">
+      <video controls playsinline preload="metadata" poster="./lp_media/story_melons.jpg">
+        <source src="./videos/V2_AD03_Tikiti_WhatsApp_Drama.mp4" type="video/mp4">
+      </video>
+      <div class="v-meta">
+        <div>
+          <span class="v-tag">V2 AD 03 &middot; 50s</span>
+          <h4>&ldquo;WhatsApp: Tikiti 50M&rdquo;</h4>
+          <p>Animated WhatsApp voice-note group chat, 90-day Kariakoo stamp slam, broker call &amp; live off-season price chart.</p>
+        </div>
+        <a class="btn btn-outline" style="width:100%; padding:8px;" href="./videos/V2_AD03_Tikiti_WhatsApp_Drama.mp4" download>&#11015; Download MP4</a>
+      </div>
+    </article>
+
+    <article class="v-card">
+      <video controls playsinline preload="metadata" poster="./lp_media/story_greenhouse.jpg">
+        <source src="./videos/V2_AD04_Kikao_cha_Kustaafu.mp4" type="video/mp4">
+      </video>
+      <div class="v-meta">
+        <div>
+          <span class="v-tag">V2 AD 04 &middot; 55s</span>
+          <h4>&ldquo;Kikao cha Kustaafu&rdquo;</h4>
+          <p>Ticking 4-year retirement countdown, surprise farm audit confrontation, Friday CEO dashboard &amp; real KBA papaya proof.</p>
+        </div>
+        <a class="btn btn-outline" style="width:100%; padding:8px;" href="./videos/V2_AD04_Kikao_cha_Kustaafu.mp4" download>&#11015; Download MP4</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- SECTION 3: 10-SLIDE DECK + ALL 6 DOCUMENTS -->
+  <div class="sec-head" id="docs">
+    <span>03 &middot; READ IN BROWSER OR DOWNLOAD PDF / PPTX</span>
+    <h2>10-Slide Masterclass Deck &amp; All 6 Strategic Plans</h2>
+  </div>
+
+  <div class="doc-grid">
+    <div class="d-card gold">
+      <div>
+        <span class="d-tag">DECK &middot; 10 SLIDES ("4 + 4 + 2")</span>
+        <h3>Shamba CEO Masterclass (Module 1) — Executive Deck</h3>
+        <p>Swipe through all 10 slides right on your phone without needing PowerPoint, or download the editable <code>.pptx</code> file to review and refine Part 2 (Slides 6&ndash;9: Household Ring-Fence, Agri-Credit, HR/Staffing, Legacy Scaling).</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-gold" href="./slides.html">View All 10 Slides on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/Shamba_CEO_Masterclass_Module1_10_Slides.pptx" download>&#11015; .PPTX</a>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div>
+        <span class="d-tag">DOC 01 &middot; CO-FOUNDERS' RECORD</span>
+        <h3>Verified Co-Founders' Minutes &amp; 8-Point Plan Ahead</h3>
+        <p>Complete speaker-verified record of all 15 resolutions from Saturday 12 December 2026, action ownership matrix, and 8 proactive risk safeguards before launching ticket sales in January 2027.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./submission/01_minutes.html">Read on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/01_CoFounders_Minutes_12Dec2026.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div>
+        <span class="d-tag">DOC 02 &middot; GO-TO-MARKET PLAN</span>
+        <h3>Shamba CEO Masterclass Campaign Plan &amp; Dar Ad Budget</h3>
+        <p>3-week launch schedule (TSh 50k Weeks 1&ndash;2 &rarr; 70k Week 3, 100 seats), verified Dar es Salaam Meta CPM/CPL &amp; TSh 1.0M ad budget, break-even P&amp;L, V2 ad catalog, and Customer-as-Hero ad copy.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./submission/02_campaign.html">Read on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/02_Shamba_CEO_Campaign_Plan.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div>
+        <span class="d-tag">DOC 03 &middot; 8 PAGES + 5 CHARTS</span>
+        <h3>Tanzania Market Research &amp; Intelligence Dossier</h3>
+        <p>Verified NBS EES 2023/24 (4.07M formal jobs, TSh 37.02T wage bill, 1.37M Dar), BoT 2024&ndash;25 personal &amp; agri-credit data, TCRA mobile money reach, 11-player white-space matrix &amp; LTV ladder.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./submission/03_research.html">Read on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/03_Tanzania_Market_Research_Report.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+
+    <div class="d-card green">
+      <div>
+        <span class="d-tag">DOC 04 &middot; CLASSROOM HANDOUT</span>
+        <h3>1-Page Decision Sheet &amp; 6-Module Participant Workbook</h3>
+        <p>Interactive 11-field Agricultural Investment Decision Sheet (ring-fence cap, Capex + Opex burn calculator, buyer/water proof, PROCEED/INVESTIGATE/DEFER verdict), Worked Example &amp; Exit Rating Card.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./tools/participant-workbook.html">Open Interactive Sheet &rarr;</a>
+        <a class="btn btn-outline" href="./files/04_Shamba_CEO_Workbook_Decision_Sheet.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div>
+        <span class="d-tag">DOC 05 &middot; OPERATIONS KIT</span>
+        <h3>Commercial Venue RFQ, Shamba Fortune Plan &amp; Pilot Addendum</h3>
+        <p>Ready-to-send Jan 2027 commercial venue RFQ (Nyanda + 3 Dar executive backups), staggered Shamba Fortune greenhouse replanting calendar, partner-farm MOU &amp; draft 1-page Co-Founders' Pilot Addendum.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./submission/05_operations.html">Read on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/05_Venue_RFQ_Shamba_Fortune_Addendum.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div>
+        <span class="d-tag">DOC 06 &middot; CREATIVE BIBLE</span>
+        <h3>V2 Dialogue Ad Scripts &amp; Google Flow (Veo 3) Acting Prompts</h3>
+        <p>Complete Swahili character dialogue scripts for all 4 V2 commercials plus optional native lip-sync acting prompts for Google Flow (Veo 3) if we produce future cinematic shoots.</p>
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-forest" href="./submission/06_scripts.html">Read on Phone &rarr;</a>
+        <a class="btn btn-outline" href="./files/06_V2_Dialogue_Scripts_Veo3_Prompts.pdf" download>&#11015; PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-TAP WHATSAPP FEEDBACK BAR -->
+  <div class="fb-banner">
+    <div>
+      <h3>Finished Reviewing on Your Phone?</h3>
+      <p>Tap below to send your quick feedback, endorse the 12 Dec Minutes, and pick your favorite 2&ndash;3 video commercials so we lock our January 2027 launch date.</p>
+    </div>
+    <a class="btn btn-gold" href="https://wa.me/255763071007?text=Habari%20Daudi%2C%20nimepitia%20Shamba%20CEO%20Review%20Portal%20kwenye%20simu.%20Minutes%3A%20Endorsed.%20Video%20zilizovutia%20zaidi%3A%20" target="_blank" rel="noopener">Send Feedback to Daudi on WhatsApp &rarr;</a>
+  </div>
+
+</main>
+</body>
+</html>
